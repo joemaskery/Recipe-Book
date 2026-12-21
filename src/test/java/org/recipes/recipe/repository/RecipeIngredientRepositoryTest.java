@@ -36,7 +36,7 @@ class RecipeIngredientRepositoryTest {
         final RecipeEntity recipe = recipeRepository.save(tomatoPastaRecipeEntity(user.getUserId()).build());
         final IngredientEntity tomatoRef = ingredientReferenceRepository.save(tomatoReference());
 
-        recipeIngredientRepository.save(tomatoEntity(recipe.getRecipeId(), tomatoRef.getReferenceId(), 3.0));
+        recipeIngredientRepository.save(tomatoEntity(recipe.getRecipeId(), tomatoRef.getIngredientId(), 3.0));
 
         // when
         final List<IngredientSummary> summaries =
@@ -44,7 +44,7 @@ class RecipeIngredientRepositoryTest {
 
         // then
         assertThat(summaries).containsExactlyInAnyOrder(
-                new IngredientSummary(tomatoRef.getReferenceId(), 3.0, QuantityType.ITEMS, tomatoRef.getName(),
+                new IngredientSummary(1, tomatoRef.getIngredientId(), 3.0, QuantityType.ITEMS, tomatoRef.getName(),
                         tomatoRef.getCategory())
         );
     }

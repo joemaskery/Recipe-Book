@@ -17,15 +17,15 @@ public class RecipeIngredientEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer ingredientId;
+    private Integer recipeIngredientId;
     private Integer recipeId;
-    private Integer ingredientRefId;
+    private Integer ingredientId;
     private Double quantity;
     @Enumerated(EnumType.STRING)
     private QuantityType quantityType;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "ingredientRefId", referencedColumnName = "ingredient_ref_id", insertable = false, updatable = false)
+    @JoinColumn(name = "ingredientId", referencedColumnName = "ingredient_id", insertable = false, updatable = false)
     private IngredientEntity ingredientReference;
 
     public String getName() {

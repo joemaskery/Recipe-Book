@@ -26,7 +26,7 @@ public class IngredientReferenceService {
     public ReferenceIngredient addIngredient(final AddIngredientRequest request) {
         LOG.debug("[IngredientReferenceService] Saving ingredient: {}", request);
         final IngredientEntity savedIngredient = ingredientRepository.save(toIngredientEntity(request));
-        LOG.debug("[IngredientReferenceService] Saved ingredient with ID {}", savedIngredient.getReferenceId());
+        LOG.debug("[IngredientReferenceService] Saved ingredient with ID {}", savedIngredient.getIngredientId());
         return toReferenceIngredient(savedIngredient);
     }
 
@@ -52,7 +52,7 @@ public class IngredientReferenceService {
 
     private ReferenceIngredient toReferenceIngredient(final IngredientEntity entity) {
         return ReferenceIngredient.builder()
-                .id(entity.getReferenceId())
+                .id(entity.getIngredientId())
                 .name(entity.getName())
                 .category(entity.getCategory())
                 .allUsers(entity.isAllUsers())

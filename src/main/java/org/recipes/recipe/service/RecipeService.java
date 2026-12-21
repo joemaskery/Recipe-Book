@@ -83,7 +83,7 @@ public class RecipeService {
         return RecipeIngredientEntity.builder()
                 .quantity(input.getQuantity())
                 .quantityType(input.getQuantityType())
-                .ingredientRefId(input.getIngredientRefId())
+                .ingredientId(input.getIngredientRefId())
                 .build();
     }
 

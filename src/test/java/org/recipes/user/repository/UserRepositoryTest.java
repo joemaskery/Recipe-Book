@@ -47,11 +47,11 @@ class UserRepositoryTest {
         final IngredientEntity pastaRef = ingredientReferenceRepository.save(pastaReference());
         final IngredientEntity cheeseRef = ingredientReferenceRepository.save(cheddarCheeseReference());
 
-        recipeIngredientRepository.save(tomatoEntity(pastaRecipe.getRecipeId(), tomatoRef.getReferenceId(), 3.0));
-        recipeIngredientRepository.save(pastaEntity(pastaRecipe.getRecipeId(), pastaRef.getReferenceId(), 100.0));
+        recipeIngredientRepository.save(tomatoEntity(pastaRecipe.getRecipeId(), tomatoRef.getIngredientId(), 3.0));
+        recipeIngredientRepository.save(pastaEntity(pastaRecipe.getRecipeId(), pastaRef.getIngredientId(), 100.0));
 
-        recipeIngredientRepository.save(tomatoEntity(pizzaRecipe.getRecipeId(), tomatoRef.getReferenceId(), 50.0));
-        recipeIngredientRepository.save(cheeseEntity(pizzaRecipe.getRecipeId(), cheeseRef.getReferenceId(), 300.0));
+        recipeIngredientRepository.save(tomatoEntity(pizzaRecipe.getRecipeId(), tomatoRef.getIngredientId(), 50.0));
+        recipeIngredientRepository.save(cheeseEntity(pizzaRecipe.getRecipeId(), cheeseRef.getIngredientId(), 300.0));
 
         // when
         final Optional<UserDetailsAndStats> result = userRepository.findUserWithStatsByEmail(user.getEmail());

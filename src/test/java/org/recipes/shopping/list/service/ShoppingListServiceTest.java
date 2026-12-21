@@ -64,7 +64,7 @@ class ShoppingListServiceTest {
         );
 
         when(recipeIngredientRepository.findAllByRecipeIdIn(List.of(12345))).thenReturn(List.of(
-                new IngredientSummary(1, 2.0, QuantityType.ITEMS, "TOMATO", "FRUIT")
+                new IngredientSummary(1, 1, 2.0, QuantityType.ITEMS, "TOMATO", "FRUIT")
         ));
 
         when(shoppingListRepository.save(any())).thenAnswer(returnsFirstArg());
@@ -80,11 +80,11 @@ class ShoppingListServiceTest {
     @Test
     void buildAndSaveShoppingList_correctly_merges_ingredients() {
         // given
-        final IngredientSummary tomato1 = new IngredientSummary(1, 2.0, QuantityType.ITEMS, "TOMATO", "FRUIT");
-        final IngredientSummary tomato2 = new IngredientSummary(1, 5.0, QuantityType.ITEMS, "TOMATO", "FRUIT");
-        final IngredientSummary tomato3 = new IngredientSummary(1, 100.0, QuantityType.GRAM, "TOMATO", "FRUIT");
-        final IngredientSummary cheese1 = new IngredientSummary(2, 15.0, QuantityType.GRAM, "CHEESE", "DAIRY");
-        final IngredientSummary cheese2 = new IngredientSummary(2, 300.0, QuantityType.GRAM, "CHEESE", "DAIRY");
+        final IngredientSummary tomato1 = new IngredientSummary(1, 1, 2.0, QuantityType.ITEMS, "TOMATO", "FRUIT");
+        final IngredientSummary tomato2 = new IngredientSummary(2, 1, 5.0, QuantityType.ITEMS, "TOMATO", "FRUIT");
+        final IngredientSummary tomato3 = new IngredientSummary(3, 1, 100.0, QuantityType.GRAM, "TOMATO", "FRUIT");
+        final IngredientSummary cheese1 = new IngredientSummary(4, 2, 15.0, QuantityType.GRAM, "CHEESE", "DAIRY");
+        final IngredientSummary cheese2 = new IngredientSummary(5, 2, 300.0, QuantityType.GRAM, "CHEESE", "DAIRY");
 
         when(recipeIngredientRepository.findAllByRecipeIdIn(List.of(12345)))
                 .thenReturn(List.of(tomato1, tomato2, tomato3, cheese1, cheese2));
