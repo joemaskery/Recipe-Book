@@ -7,11 +7,11 @@ import org.recipes.MariaDbIntegrationTest;
 import org.recipes.auth.security.JwtHelper;
 import org.recipes.commons.model.KeyValue;
 import org.recipes.recipe.dto.request.AddIngredientRequest;
-import org.recipes.recipe.dto.response.ReferenceIngredient;
-import org.recipes.recipe.dto.response.ReferenceIngredientsResponse;
+import org.recipes.recipe.dto.response.Ingredient;
+import org.recipes.recipe.dto.response.IngredientsResponse;
 import org.recipes.recipe.entity.IngredientEntity;
 import org.recipes.commons.model.QuantityType;
-import org.recipes.recipe.repository.IngredientReferenceRepository;
+import org.recipes.recipe.repository.IngredientRepository;
 import org.recipes.testutils.UserHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ActiveProfiles;
@@ -24,9 +24,10 @@ import static org.recipes.testutils.UserHelper.USER_1;
 import static org.recipes.testutils.UserHelper.USER_2;
 
 @ActiveProfiles("test")
-class IngredientReferenceControllerIntTest extends MariaDbIntegrationTest {
+class IngredientControllerIntTest extends MariaDbIntegrationTest {
 
-    @Autowired IngredientReferenceRepository ingredientRepository;
+    @Autowired
+    IngredientRepository ingredientRepository;
     @Autowired UserHelper userHelper;
 
     @Test
@@ -45,7 +46,7 @@ class IngredientReferenceControllerIntTest extends MariaDbIntegrationTest {
         Response response = given()
                 .header("Authorization", token)
                 .get("/ingredient/get-for-user");
-        final ReferenceIngredientsResponse recipes = response.getBody().as(ReferenceIngredientsResponse.class);
+        final IngredientsResponse recipes = response.getBody().as(IngredientsResponse.class);
 
         // then
         assertThat(recipes.getQuantityTypes()).containsExactlyInAnyOrder(
@@ -58,9 +59,9 @@ class IngredientReferenceControllerIntTest extends MariaDbIntegrationTest {
                 new KeyValue(QuantityType.TBSP.name(), "tbsp")
         );
 
-        assertThat(recipes.getReferenceIngredients()).containsExactlyInAnyOrder(
-                new ReferenceIngredient(1, "Egg", "Protein", false),
-                new ReferenceIngredient(3, "Pepper", "Vegetable", true)
+        assertThat(recipes.getIngredients()).containsExactlyInAnyOrder(
+                new Ingredient(1, "Egg", "Protein", false),
+                new Ingredient(3, "Pepper", "Vegetable", true)
         );
     }
 
@@ -74,10 +75,10 @@ class IngredientReferenceControllerIntTest extends MariaDbIntegrationTest {
                 .body(request)
                 .contentType(ContentType.JSON)
                 .post("/ingredient/add");
-        final ReferenceIngredient ingredientResponse = response.getBody().as(ReferenceIngredient.class);
+        final Ingredient ingredientResponse = response.getBody().as(Ingredient.class);
         // then
         assertThat(ingredientRepository.existsById(1)).isTrue();
-        assertThat(ingredientResponse).isEqualTo(new ReferenceIngredient(1, "Apple", "Fruit", false));
+        assertThat(ingredientResponse).isEqualTo(new Ingredient(1, "Apple", "Fruit", false));
     }
 
 }

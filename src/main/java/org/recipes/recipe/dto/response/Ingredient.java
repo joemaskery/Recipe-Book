@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ReferenceIngredient {
+public class Ingredient {
 
     private Integer id;
     private String name;

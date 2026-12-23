@@ -12,7 +12,6 @@ public class IngredientSummary {
     private Integer ingredientId;
     private Double quantity;
     private QuantityType quantityType;
-    private String ingredientReferenceName;
-    private String ingredientReferenceCategory;
-
+    private String ingredientName;
+    private String ingredientCategory;
 }

@@ -27,14 +27,15 @@ class RecipeIngredientRepositoryTest {
     @Autowired UserRepository userRepository;
     @Autowired RecipeRepository recipeRepository;
     @Autowired RecipeIngredientRepository recipeIngredientRepository;
-    @Autowired IngredientReferenceRepository ingredientReferenceRepository;
+    @Autowired
+    IngredientRepository ingredientRepository;
 
     @Test
     void findAllByRecipeIdIn_returns_expected_ingredient_summaries() {
         // given
         final UserEntity user = userRepository.save(userEntity().build());
         final RecipeEntity recipe = recipeRepository.save(tomatoPastaRecipeEntity(user.getUserId()).build());
-        final IngredientEntity tomatoRef = ingredientReferenceRepository.save(tomatoReference());
+        final IngredientEntity tomatoRef = ingredientRepository.save(tomatoReference());
 
         recipeIngredientRepository.save(tomatoEntity(recipe.getRecipeId(), tomatoRef.getIngredientId(), 3.0));
 

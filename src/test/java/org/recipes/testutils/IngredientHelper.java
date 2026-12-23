@@ -1,7 +1,7 @@
 package org.recipes.testutils;
 
 import org.recipes.recipe.entity.IngredientEntity;
-import org.recipes.recipe.repository.IngredientReferenceRepository;
+import org.recipes.recipe.repository.IngredientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +12,8 @@ import static org.recipes.testutils.builder.IngredientTestBuilder.*;
 @Service
 public class IngredientHelper {
 
-    @Autowired IngredientReferenceRepository ingredientRepository;
+    @Autowired
+    IngredientRepository ingredientRepository;
 
     public List<IngredientEntity> saveIngredients() {
         return ingredientRepository.saveAll(List.of(

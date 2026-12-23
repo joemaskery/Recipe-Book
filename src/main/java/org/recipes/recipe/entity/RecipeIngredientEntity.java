@@ -26,14 +26,14 @@ public class RecipeIngredientEntity {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "ingredientId", referencedColumnName = "ingredient_id", insertable = false, updatable = false)
-    private IngredientEntity ingredientReference;
+    private IngredientEntity ingredient;
 
     public String getName() {
-        return ingredientReference != null ? ingredientReference.getName() : null;
+        return ingredient != null ? ingredient.getName() : null;
     }
 
     public String getCategory() {
-        return ingredientReference != null ? ingredientReference.getCategory() : null;
+        return ingredient != null ? ingredient.getCategory() : null;
     }
 
 }

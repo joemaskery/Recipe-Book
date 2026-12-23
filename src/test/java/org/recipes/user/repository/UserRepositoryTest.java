@@ -3,7 +3,7 @@ package org.recipes.user.repository;
 import org.junit.jupiter.api.Test;
 import org.recipes.recipe.entity.IngredientEntity;
 import org.recipes.recipe.entity.RecipeEntity;
-import org.recipes.recipe.repository.IngredientReferenceRepository;
+import org.recipes.recipe.repository.IngredientRepository;
 import org.recipes.recipe.repository.RecipeIngredientRepository;
 import org.recipes.recipe.repository.RecipeRepository;
 import org.recipes.user.dto.UserDetailsAndStats;
@@ -32,7 +32,8 @@ class UserRepositoryTest {
 
     @Autowired UserRepository userRepository;
     @Autowired RecipeRepository recipeRepository;
-    @Autowired IngredientReferenceRepository ingredientReferenceRepository;
+    @Autowired
+    IngredientRepository ingredientRepository;
     @Autowired RecipeIngredientRepository recipeIngredientRepository;
 
     @Test
@@ -43,9 +44,9 @@ class UserRepositoryTest {
         final RecipeEntity pastaRecipe = recipeRepository.save(tomatoPastaRecipeEntity(user.getUserId()).build());
         final RecipeEntity pizzaRecipe = recipeRepository.save(pizzaRecipeEntity(user.getUserId()).build());
 
-        final IngredientEntity tomatoRef = ingredientReferenceRepository.save(tomatoReference());
-        final IngredientEntity pastaRef = ingredientReferenceRepository.save(pastaReference());
-        final IngredientEntity cheeseRef = ingredientReferenceRepository.save(cheddarCheeseReference());
+        final IngredientEntity tomatoRef = ingredientRepository.save(tomatoReference());
+        final IngredientEntity pastaRef = ingredientRepository.save(pastaReference());
+        final IngredientEntity cheeseRef = ingredientRepository.save(cheddarCheeseReference());
 
         recipeIngredientRepository.save(tomatoEntity(pastaRecipe.getRecipeId(), tomatoRef.getIngredientId(), 3.0));
         recipeIngredientRepository.save(pastaEntity(pastaRecipe.getRecipeId(), pastaRef.getIngredientId(), 100.0));

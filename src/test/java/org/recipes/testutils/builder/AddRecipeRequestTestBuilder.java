@@ -24,7 +24,7 @@ public class AddRecipeRequestTestBuilder {
 
     public static IngredientInput ingredientInput(final Integer refId, final Double quantity, final QuantityType type) {
         return IngredientInput.builder()
-                .ingredientRefId(refId)
+                .ingredientId(refId)
                 .quantity(quantity)
                 .quantityType(type)
                 .build();

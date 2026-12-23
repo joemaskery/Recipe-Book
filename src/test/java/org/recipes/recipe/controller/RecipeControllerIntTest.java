@@ -140,6 +140,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
         ingredientHelper.saveIngredients();
 
         final AddRecipeRequest request = addRecipeRequest().build();
+
         // when
         final Response response = given()
                 .header("Authorization", USER_1_TOKEN)
@@ -147,30 +148,40 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
                 .contentType(ContentType.JSON)
                 .post("/recipe/add");
         final UserRecipe recipeResponse = response.as(UserRecipe.class);
+
         // then
         final RecipeEntity recipeEntity = recipeRepository.findById(recipeResponse.getRecipeId()).get();
 
+        final RecipeEntity expectedRecipe = RecipeEntity.builder()
+                .userId(USER_ID_1)
+                .recipeId(recipeResponse.getRecipeId())
+                .name(request.getName())
+                .description(request.getDescription())
+                .instructions(request.getInstructions())
+                .weblink(request.getWeblink())
+                .build();
+
         assertThat(recipeEntity).usingRecursiveComparison()
                 .ignoringFields("recipeIngredients", "createdDate")
-                .isEqualTo(RecipeEntity.builder()
-                        .userId(USER_ID_1)
-                        .recipeId(recipeResponse.getRecipeId())
-                        .name(request.getName())
-                        .description(request.getDescription())
-                        .instructions(request.getInstructions())
-                        .weblink(request.getWeblink())
-                        .build()
-                );
+                .isEqualTo(expectedRecipe);
+        assertThat(recipeResponse).usingRecursiveComparison()
+                .ignoringFields("ingredients", "createdDate")
+                .isEqualTo(expectedRecipe);
 
         assertThat(recipeEntity.getCreatedDate()).isNotNull();
 
         final List<RecipeIngredientEntity> recipeIngredientEntities = recipeIngredientRepository.findAllByRecipeId(recipeResponse.getRecipeId());
 
+        final Tuple[] expectedRecipeIngredients = {
+                Tuple.tuple("Tomato", 100.0, QuantityType.GRAM),
+                Tuple.tuple("Fusilli Pasta", 200.0, QuantityType.LITRES),
+                Tuple.tuple("Cheddar Cheese", 300.0, QuantityType.MILLILITRES)
+        };
+
         assertThat(recipeIngredientEntities).extracting("name", "quantity", "quantityType")
-                .containsExactlyInAnyOrder(
-                        Tuple.tuple("Tomato", 100.0, QuantityType.GRAM),
-                        Tuple.tuple("Fusilli Pasta", 200.0, QuantityType.LITRES),
-                        Tuple.tuple("Cheddar Cheese", 300.0, QuantityType.MILLILITRES));
+                .containsExactlyInAnyOrder(expectedRecipeIngredients);
+        assertThat(recipeResponse.getIngredients()).extracting("name", "quantity", "quantityType")
+                .containsExactlyInAnyOrder(expectedRecipeIngredients);
     }
 
     @ParameterizedTest
@@ -206,7 +217,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
 
                 Arguments.of(
                         addRecipeRequest().ingredients(List.of(new IngredientInput(null, null, null))).build(),
-                        List.of("Ingredient reference ID must be defined", "Ingredient quantity must be defined",
+                        List.of("Ingredient ID must be defined", "Ingredient quantity must be defined",
                                 "Ingredient quantity type must be defined"))
         );
     }

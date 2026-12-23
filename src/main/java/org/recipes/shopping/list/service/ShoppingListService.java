@@ -114,8 +114,8 @@ public class ShoppingListService {
                         .mapToDouble(i -> i)
                         .sum();
 
-                shoppingList.addItem(ingredientsForQuantityType.getFirst().getIngredientReferenceName(), totalQuantity,
-                        quantityType, ingredientsForQuantityType.getFirst().getIngredientReferenceCategory());
+                shoppingList.addItem(ingredientsForQuantityType.getFirst().getIngredientName(), totalQuantity,
+                        quantityType, ingredientsForQuantityType.getFirst().getIngredientCategory());
             });
 
         });
