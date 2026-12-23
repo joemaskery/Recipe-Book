@@ -48,8 +48,8 @@ public abstract class MariaDbIntegrationTest {
         jdbcTemplate.execute("DELETE FROM recipes");
         jdbcTemplate.execute("ALTER TABLE recipes AUTO_INCREMENT = 1");
 
-        jdbcTemplate.execute("DELETE FROM ingredients_reference");
-        jdbcTemplate.execute("ALTER TABLE ingredients_reference AUTO_INCREMENT = 1");
+        jdbcTemplate.execute("DELETE FROM ingredients");
+        jdbcTemplate.execute("ALTER TABLE ingredients AUTO_INCREMENT = 1");
 
         jdbcTemplate.execute("DELETE FROM users");
         jdbcTemplate.execute("ALTER TABLE users AUTO_INCREMENT = 1");

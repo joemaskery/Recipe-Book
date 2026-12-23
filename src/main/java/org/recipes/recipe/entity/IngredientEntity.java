@@ -10,13 +10,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Entity(name = "ingredients_reference")
+@Entity(name = "ingredients")
 public class IngredientEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ingredient_ref_id")
-    private Integer referenceId;
+    @Column(name = "ingredient_id")
+    private Integer ingredientId;
     private String name;
     private String category;
     private Integer userId;

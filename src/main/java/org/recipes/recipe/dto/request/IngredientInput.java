@@ -13,8 +13,8 @@ import org.recipes.commons.model.QuantityType;
 @Builder
 public class IngredientInput {
 
-    @NotNull(message = "Ingredient reference ID must be defined")
-    private Integer ingredientRefId;
+    @NotNull(message = "Ingredient ID must be defined")
+    private Integer ingredientId;
 
     @NotNull(message = "Ingredient quantity must be defined")
     private Double quantity;

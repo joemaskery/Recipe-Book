@@ -51,11 +51,11 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
 
         when(recipeIngredientRepository.findAllByRecipeIdIn(request.getRecipeIds()))
                 .thenReturn(List.of(
-                        new IngredientSummary(1, 50.0, QuantityType.GRAM, "Cheese", "Dairy"),
-                        new IngredientSummary(1, 123.45, QuantityType.GRAM, "Cheese", "Dairy"),
-                        new IngredientSummary(2, 15.0, QuantityType.ITEMS, "Tomato", "Fruit"),
-                        new IngredientSummary(2, 50.0, QuantityType.GRAM, "Tomato", "Fruit"),
-                        new IngredientSummary(3, 100.0, QuantityType.GRAM, "Flour", "Baking")
+                        new IngredientSummary(1, 1, 50.0, QuantityType.GRAM, "Cheese", "Dairy"),
+                        new IngredientSummary(2, 1, 123.45, QuantityType.GRAM, "Cheese", "Dairy"),
+                        new IngredientSummary(3, 2, 15.0, QuantityType.ITEMS, "Tomato", "Fruit"),
+                        new IngredientSummary(4, 2, 50.0, QuantityType.GRAM, "Tomato", "Fruit"),
+                        new IngredientSummary(5, 3, 100.0, QuantityType.GRAM, "Flour", "Baking")
                 ));
 
         // when

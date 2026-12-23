@@ -11,7 +11,7 @@ public class RecipeIngredientTestBuilder {
                                                       final Double quantity) {
         return RecipeIngredientEntity.builder()
                 .recipeId(recipeId)
-                .ingredientRefId(ingredientRefId)
+                .ingredientId(ingredientRefId)
                 .quantity(quantity)
                 .quantityType(QuantityType.ITEMS)
                 .build();
@@ -30,7 +30,7 @@ public class RecipeIngredientTestBuilder {
                                                      final Double quantity) {
         return RecipeIngredientEntity.builder()
                 .recipeId(recipeId)
-                .ingredientRefId(ingredientRefId)
+                .ingredientId(ingredientRefId)
                 .quantity(quantity)
                 .quantityType(QuantityType.GRAM)
                 .build();
@@ -49,7 +49,7 @@ public class RecipeIngredientTestBuilder {
                                                       final Double quantity) {
         return RecipeIngredientEntity.builder()
                 .recipeId(recipeId)
-                .ingredientRefId(ingredientRefId)
+                .ingredientId(ingredientRefId)
                 .quantity(quantity)
                 .quantityType(QuantityType.GRAM)
                 .build();
@@ -68,7 +68,7 @@ public class RecipeIngredientTestBuilder {
                                                            final Double quantity) {
         return RecipeIngredientEntity.builder()
                 .recipeId(recipeId)
-                .ingredientRefId(ingredientRefId)
+                .ingredientId(ingredientRefId)
                 .quantity(quantity)
                 .quantityType(QuantityType.ITEMS)
                 .build();
@@ -87,7 +87,7 @@ public class RecipeIngredientTestBuilder {
                                                           final Double quantity) {
         return RecipeIngredientEntity.builder()
                 .recipeId(recipeId)
-                .ingredientRefId(ingredientRefId)
+                .ingredientId(ingredientRefId)
                 .quantity(quantity)
                 .quantityType(QuantityType.GRAM)
                 .build();

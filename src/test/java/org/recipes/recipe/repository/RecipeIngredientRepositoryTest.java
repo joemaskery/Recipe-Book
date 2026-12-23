@@ -27,16 +27,17 @@ class RecipeIngredientRepositoryTest {
     @Autowired UserRepository userRepository;
     @Autowired RecipeRepository recipeRepository;
     @Autowired RecipeIngredientRepository recipeIngredientRepository;
-    @Autowired IngredientReferenceRepository ingredientReferenceRepository;
+    @Autowired
+    IngredientRepository ingredientRepository;
 
     @Test
     void findAllByRecipeIdIn_returns_expected_ingredient_summaries() {
         // given
         final UserEntity user = userRepository.save(userEntity().build());
         final RecipeEntity recipe = recipeRepository.save(tomatoPastaRecipeEntity(user.getUserId()).build());
-        final IngredientEntity tomatoRef = ingredientReferenceRepository.save(tomatoReference());
+        final IngredientEntity tomatoRef = ingredientRepository.save(tomatoReference());
 
-        recipeIngredientRepository.save(tomatoEntity(recipe.getRecipeId(), tomatoRef.getReferenceId(), 3.0));
+        recipeIngredientRepository.save(tomatoEntity(recipe.getRecipeId(), tomatoRef.getIngredientId(), 3.0));
 
         // when
         final List<IngredientSummary> summaries =
@@ -44,7 +45,7 @@ class RecipeIngredientRepositoryTest {
 
         // then
         assertThat(summaries).containsExactlyInAnyOrder(
-                new IngredientSummary(tomatoRef.getReferenceId(), 3.0, QuantityType.ITEMS, tomatoRef.getName(),
+                new IngredientSummary(1, tomatoRef.getIngredientId(), 3.0, QuantityType.ITEMS, tomatoRef.getName(),
                         tomatoRef.getCategory())
         );
     }

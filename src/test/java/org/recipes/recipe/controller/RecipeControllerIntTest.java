@@ -8,7 +8,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.recipes.MariaDbIntegrationTest;
-import org.recipes.auth.security.JwtHelper;
 import org.recipes.commons.exception.ErrorResponse;
 import org.recipes.recipe.dto.request.AddRecipeRequest;
 import org.recipes.recipe.dto.request.IngredientInput;
@@ -29,7 +28,6 @@ import java.util.stream.Stream;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.recipes.testutils.UserHelper.USER_1;
 import static org.recipes.testutils.UserHelper.USER_1_TOKEN;
 import static org.recipes.testutils.builder.AddRecipeRequestTestBuilder.addRecipeRequest;
 import static org.recipes.testutils.builder.RecipeIngredientTestBuilder.cheese;
@@ -140,6 +138,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
         ingredientHelper.saveIngredients();
 
         final AddRecipeRequest request = addRecipeRequest().build();
+
         // when
         final Response response = given()
                 .header("Authorization", USER_1_TOKEN)
@@ -147,30 +146,40 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
                 .contentType(ContentType.JSON)
                 .post("/recipe/add");
         final UserRecipe recipeResponse = response.as(UserRecipe.class);
+
         // then
         final RecipeEntity recipeEntity = recipeRepository.findById(recipeResponse.getRecipeId()).get();
 
+        final RecipeEntity expectedRecipe = RecipeEntity.builder()
+                .userId(USER_ID_1)
+                .recipeId(recipeResponse.getRecipeId())
+                .name(request.getName())
+                .description(request.getDescription())
+                .instructions(request.getInstructions())
+                .weblink(request.getWeblink())
+                .build();
+
         assertThat(recipeEntity).usingRecursiveComparison()
                 .ignoringFields("recipeIngredients", "createdDate")
-                .isEqualTo(RecipeEntity.builder()
-                        .userId(USER_ID_1)
-                        .recipeId(recipeResponse.getRecipeId())
-                        .name(request.getName())
-                        .description(request.getDescription())
-                        .instructions(request.getInstructions())
-                        .weblink(request.getWeblink())
-                        .build()
-                );
+                .isEqualTo(expectedRecipe);
+        assertThat(recipeResponse).usingRecursiveComparison()
+                .ignoringFields("ingredients", "createdDate")
+                .isEqualTo(expectedRecipe);
 
         assertThat(recipeEntity.getCreatedDate()).isNotNull();
 
         final List<RecipeIngredientEntity> recipeIngredientEntities = recipeIngredientRepository.findAllByRecipeId(recipeResponse.getRecipeId());
 
+        final Tuple[] expectedRecipeIngredients = {
+                Tuple.tuple("Tomato", 100.0, QuantityType.GRAM),
+                Tuple.tuple("Fusilli Pasta", 200.0, QuantityType.LITRES),
+                Tuple.tuple("Cheddar Cheese", 300.0, QuantityType.MILLILITRES)
+        };
+
         assertThat(recipeIngredientEntities).extracting("name", "quantity", "quantityType")
-                .containsExactlyInAnyOrder(
-                        Tuple.tuple("Tomato", 100.0, QuantityType.GRAM),
-                        Tuple.tuple("Fusilli Pasta", 200.0, QuantityType.LITRES),
-                        Tuple.tuple("Cheddar Cheese", 300.0, QuantityType.MILLILITRES));
+                .containsExactlyInAnyOrder(expectedRecipeIngredients);
+        assertThat(recipeResponse.getIngredients()).extracting("name", "quantity", "quantityType")
+                .containsExactlyInAnyOrder(expectedRecipeIngredients);
     }
 
     @ParameterizedTest
@@ -206,7 +215,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
 
                 Arguments.of(
                         addRecipeRequest().ingredients(List.of(new IngredientInput(null, null, null))).build(),
-                        List.of("Ingredient reference ID must be defined", "Ingredient quantity must be defined",
+                        List.of("Ingredient ID must be defined", "Ingredient quantity must be defined",
                                 "Ingredient quantity type must be defined"))
         );
     }

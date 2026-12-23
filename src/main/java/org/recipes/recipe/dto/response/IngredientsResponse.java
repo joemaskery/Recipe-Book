@@ -12,8 +12,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ReferenceIngredientsResponse {
+public class IngredientsResponse {
 
     List<KeyValue> quantityTypes;
-    List<ReferenceIngredient> referenceIngredients;
+    List<Ingredient> ingredients;
 }

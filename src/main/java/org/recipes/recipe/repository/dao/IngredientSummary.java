@@ -8,10 +8,10 @@ import org.recipes.commons.model.QuantityType;
 @AllArgsConstructor
 public class IngredientSummary {
 
-    private Integer ingredientRefId;
+    private Integer recipeIngredientId;
+    private Integer ingredientId;
     private Double quantity;
     private QuantityType quantityType;
-    private String ingredientReferenceName;
-    private String ingredientReferenceCategory;
-
+    private String ingredientName;
+    private String ingredientCategory;
 }

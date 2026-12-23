@@ -6,10 +6,10 @@ import org.recipes.auth.service.CurrentUserService;
 import org.recipes.commons.model.KeyValue;
 import org.recipes.commons.model.QuantityType;
 import org.recipes.recipe.dto.request.AddIngredientRequest;
-import org.recipes.recipe.dto.response.ReferenceIngredient;
-import org.recipes.recipe.dto.response.ReferenceIngredientsResponse;
+import org.recipes.recipe.dto.response.Ingredient;
+import org.recipes.recipe.dto.response.IngredientsResponse;
 import org.recipes.recipe.entity.IngredientEntity;
-import org.recipes.recipe.repository.IngredientReferenceRepository;
+import org.recipes.recipe.repository.IngredientRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
@@ -18,29 +18,29 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 @Slf4j
-public class IngredientReferenceService {
+public class IngredientService {
 
-    private final IngredientReferenceRepository ingredientRepository;
+    private final IngredientRepository ingredientRepository;
     private final CurrentUserService currentUserService;
 
-    public ReferenceIngredient addIngredient(final AddIngredientRequest request) {
-        LOG.debug("[IngredientReferenceService] Saving ingredient: {}", request);
+    public Ingredient addIngredient(final AddIngredientRequest request) {
+        LOG.debug("Saving ingredient: {}", request);
         final IngredientEntity savedIngredient = ingredientRepository.save(toIngredientEntity(request));
-        LOG.debug("[IngredientReferenceService] Saved ingredient with ID {}", savedIngredient.getReferenceId());
-        return toReferenceIngredient(savedIngredient);
+        LOG.debug("Saved ingredient with ID {}", savedIngredient.getIngredientId());
+        return toIngredient(savedIngredient);
     }
 
-    public ReferenceIngredientsResponse getAllForLoggedInUser() {
+    public IngredientsResponse getAllForLoggedInUser() {
         final Integer userId = currentUserService.getUserId();
         final List<IngredientEntity> ingredientEntities = ingredientRepository
                 .findAllByUserIdEqualsOrAllUsersIsTrue(userId);
         LOG.debug("Found {} ingredients for user {}", ingredientEntities.size(), userId);
 
-        final List<ReferenceIngredient> refIngredients = toReferenceIngredients(ingredientEntities);
+        final List<Ingredient> ingredients = toIngredients(ingredientEntities);
 
-        return ReferenceIngredientsResponse.builder()
+        return IngredientsResponse.builder()
                 .quantityTypes(getQuantityTypes())
-                .referenceIngredients(refIngredients)
+                .ingredients(ingredients)
                 .build();
     }
 
@@ -50,18 +50,18 @@ public class IngredientReferenceService {
                 .toList();
     }
 
-    private ReferenceIngredient toReferenceIngredient(final IngredientEntity entity) {
-        return ReferenceIngredient.builder()
-                .id(entity.getReferenceId())
+    private Ingredient toIngredient(final IngredientEntity entity) {
+        return Ingredient.builder()
+                .id(entity.getIngredientId())
                 .name(entity.getName())
                 .category(entity.getCategory())
                 .allUsers(entity.isAllUsers())
                 .build();
     }
 
-    private List<ReferenceIngredient> toReferenceIngredients(final List<IngredientEntity> ingredientEntities) {
+    private List<Ingredient> toIngredients(final List<IngredientEntity> ingredientEntities) {
         return ingredientEntities.stream()
-                .map(this::toReferenceIngredient)
+                .map(this::toIngredient)
                 .toList();
     }
 

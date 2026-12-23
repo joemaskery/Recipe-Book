@@ -97,7 +97,7 @@ public class ShoppingListService {
 
     private ShoppingListSummary generateShoppingListSummary(final List<IngredientSummary> ingredients) {
         final Map<Integer, List<IngredientSummary>> ingredientsByReferenceId = ingredients.stream()
-                .collect(Collectors.groupingBy(IngredientSummary::getIngredientRefId));
+                .collect(Collectors.groupingBy(IngredientSummary::getIngredientId));
 
         final ShoppingListSummary shoppingList = new ShoppingListSummary(getShoppingListName());
 
@@ -114,8 +114,8 @@ public class ShoppingListService {
                         .mapToDouble(i -> i)
                         .sum();
 
-                shoppingList.addItem(ingredientsForQuantityType.getFirst().getIngredientReferenceName(), totalQuantity,
-                        quantityType, ingredientsForQuantityType.getFirst().getIngredientReferenceCategory());
+                shoppingList.addItem(ingredientsForQuantityType.getFirst().getIngredientName(), totalQuantity,
+                        quantityType, ingredientsForQuantityType.getFirst().getIngredientCategory());
             });
 
         });

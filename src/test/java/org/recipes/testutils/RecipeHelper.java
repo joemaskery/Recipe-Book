@@ -25,7 +25,7 @@ public class RecipeHelper {
         userHelper.saveUsers();
         final List<IngredientEntity> savedIngredients = ingredientHelper.saveIngredients();
         final Map<String, Integer> ingredientIdsByName = savedIngredients.stream()
-                .collect(Collectors.toMap(IngredientEntity::getName, IngredientEntity::getReferenceId));
+                .collect(Collectors.toMap(IngredientEntity::getName, IngredientEntity::getIngredientId));
 
         // save recipes
         final Integer tomatoPastaId = recipeRepository.save(tomatoPastaRecipeEntity(1).build()).getRecipeId();

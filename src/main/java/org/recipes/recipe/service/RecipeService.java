@@ -5,16 +5,21 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.recipes.auth.service.CurrentUserService;
+import org.recipes.commons.exception.NotFoundException;
 import org.recipes.recipe.dto.request.AddRecipeRequest;
 import org.recipes.recipe.dto.request.IngredientInput;
 import org.recipes.recipe.dto.response.RecipeIngredient;
 import org.recipes.recipe.dto.response.UserRecipe;
 import org.recipes.recipe.entity.RecipeEntity;
 import org.recipes.recipe.entity.RecipeIngredientEntity;
+import org.recipes.recipe.entity.IngredientEntity;
+import org.recipes.recipe.repository.IngredientRepository;
 import org.recipes.recipe.repository.RecipeRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -22,6 +27,7 @@ import java.util.List;
 public class RecipeService {
 
     private final RecipeRepository recipeRepository;
+    private final IngredientRepository ingredientRepository;
     private final CurrentUserService currentUserService;
 
     public List<UserRecipe> getByUserId(final Integer userId) {
@@ -74,16 +80,28 @@ public class RecipeService {
             return List.of();
         }
 
+        final List<Integer> ingredientIds = inputs.stream()
+                .map(IngredientInput::getIngredientId)
+                .distinct()
+                .toList();
+        final Map<Integer, IngredientEntity> ingredientsById = ingredientRepository.findAllById(ingredientIds).stream()
+                .collect(Collectors.toMap(IngredientEntity::getIngredientId, ingredient -> ingredient));
+
+        if (ingredientsById.size() != ingredientIds.size()) {
+            throw new NotFoundException("One or more ingredients were not found or are unavailable");
+        }
+
         return inputs.stream()
-                .map(this::toIngredient)
+                .map(input -> toIngredient(input, ingredientsById.get(input.getIngredientId())))
                 .toList();
     }
 
-    private RecipeIngredientEntity toIngredient(final IngredientInput input) {
+    private RecipeIngredientEntity toIngredient(final IngredientInput input, final IngredientEntity ingredient) {
         return RecipeIngredientEntity.builder()
                 .quantity(input.getQuantity())
                 .quantityType(input.getQuantityType())
-                .ingredientRefId(input.getIngredientRefId())
+                .ingredientId(input.getIngredientId())
+                .ingredient(ingredient)
                 .build();
     }
 

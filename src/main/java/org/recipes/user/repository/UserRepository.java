@@ -25,7 +25,7 @@ public interface UserRepository extends JpaRepository<UserEntity, Integer> {
                 u.avatar,
                 u.createdDate,
                 COUNT(DISTINCT r.recipeId),
-                COUNT(DISTINCT i.ingredientRefId))
+                COUNT(DISTINCT i.ingredientId))
             FROM UserEntity u
             LEFT JOIN RecipeEntity r ON u.userId = r.userId
             LEFT JOIN RecipeIngredientEntity i ON r.recipeId = i.recipeId
