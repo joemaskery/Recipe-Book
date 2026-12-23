@@ -8,7 +8,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.recipes.MariaDbIntegrationTest;
-import org.recipes.auth.security.JwtHelper;
 import org.recipes.commons.exception.ErrorResponse;
 import org.recipes.recipe.dto.request.AddRecipeRequest;
 import org.recipes.recipe.dto.request.IngredientInput;
@@ -29,7 +28,6 @@ import java.util.stream.Stream;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.recipes.testutils.UserHelper.USER_1;
 import static org.recipes.testutils.UserHelper.USER_1_TOKEN;
 import static org.recipes.testutils.builder.AddRecipeRequestTestBuilder.addRecipeRequest;
 import static org.recipes.testutils.builder.RecipeIngredientTestBuilder.cheese;
