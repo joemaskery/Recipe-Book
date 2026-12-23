@@ -21,6 +21,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Slf4j
 public class JwtAuthFilter extends OncePerRequestFilter {
 
+    private final JwtHelper jwtHelper;
     private final UserDetailsServiceImpl userDetailsService;
 
     @Override
@@ -34,7 +35,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             // try to get the token and username from the request header
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 token = authHeader.substring(7);
-                username = JwtHelper.extractUsername(token);
+                username = jwtHelper.extractUsername(token);
             }
 
             // if no token - pass to next filter in the chain (this will still allow login/register requests
@@ -47,7 +48,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 final UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
-                if (JwtHelper.validateToken(token, userDetails)) {
+                if (jwtHelper.validateToken(token, userDetails)) {
                     UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(userDetails, null, null);
                     authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authenticationToken);

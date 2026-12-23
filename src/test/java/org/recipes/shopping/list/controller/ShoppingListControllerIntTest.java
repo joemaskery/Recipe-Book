@@ -30,7 +30,6 @@ import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.recipes.testutils.UserHelper.USER_1;
-import static org.recipes.testutils.UserHelper.USER_1_TOKEN;
 
 class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
 
@@ -60,7 +59,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
 
         // when
         final Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .body(request)
                 .contentType(ContentType.JSON)
                 .post("/shopping-list/build");
@@ -106,7 +105,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
 
         // when
         final Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .get("/shopping-list/get/" + shoppingList.getId());
 
         final SavedShoppingListSummary listSummary = response.as(SavedShoppingListSummary.class);
@@ -134,7 +133,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
 
         // when
         final Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .get("/shopping-list/get-for-user");
 
         final SavedShoppingListSummary[] listSummaries = response.as(SavedShoppingListSummary[].class);
@@ -174,7 +173,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
 
         // when
         final Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .body(request)
                 .contentType(ContentType.JSON)
                 .put("/shopping-list/update");
@@ -216,7 +215,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
 
         // when
         final Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .body(request)
                 .contentType(ContentType.JSON)
                 .put("/shopping-list/update");

@@ -13,12 +13,13 @@ import org.springframework.stereotype.Service;
 @AllArgsConstructor
 public class AuthService {
 
+    private final JwtHelper jwtHelper;
     private final AuthenticationManager authenticationManager;
 
     public LoginResponse login(final String email, final String password) {
         LOG.debug("Authenticating user: {}", email);
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
-        final String token = JwtHelper.generateToken(email);
+        final String token = jwtHelper.generateToken(email);
         LOG.debug("Successfully authenticated user {}", email);
         return new LoginResponse(email, token);
     }

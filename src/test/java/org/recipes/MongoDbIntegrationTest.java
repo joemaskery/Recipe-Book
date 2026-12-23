@@ -11,7 +11,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.MongoDBContainer;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles("mongo-it")
+@ActiveProfiles({"test", "mongo-it"})
 public abstract class MongoDbIntegrationTest {
 
     static final MongoDBContainer mongoDBContainer;

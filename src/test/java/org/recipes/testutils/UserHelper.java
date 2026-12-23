@@ -18,8 +18,6 @@ public class UserHelper {
             .avatar("avatar_1")
             .build();
 
-    public static final String USER_1_TOKEN = JwtHelper.generateTokenWithBearerPrefix(USER_1.getEmail());
-
     public static final UserEntity USER_2 = UserEntity.builder()
             .firstName("name2")
             .secondName("surname2")
@@ -27,7 +25,16 @@ public class UserHelper {
             .avatar("avatar_2")
             .build();
 
+    @Autowired JwtHelper jwtHelper;
     @Autowired UserRepository userRepository;
+
+    public String getUser1Token() {
+        return jwtHelper.generateTokenWithBearerPrefix(USER_1.getEmail());
+    }
+
+    public String getUser2Token() {
+        return jwtHelper.generateTokenWithBearerPrefix(USER_2.getEmail());
+    }
 
     public void saveUsers() {
         userRepository.saveAll(List.of(USER_1, USER_2));
