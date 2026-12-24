@@ -3,6 +3,7 @@ package org.recipes.auth.dto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.ToString;
 
 @Data
 @AllArgsConstructor
@@ -10,6 +11,7 @@ import lombok.Data;
 public class LoginResponse {
 
     private final String email;
-    private final String token;
 
+    @ToString.Exclude
+    private final String token;
 }
