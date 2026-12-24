@@ -8,7 +8,6 @@ import org.recipes.recipe.dto.response.IngredientsResponse;
 import org.recipes.recipe.service.IngredientService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/ingredient")
 @AllArgsConstructor
 @Slf4j
-@CrossOrigin
 public class IngredientController {
 
     private final IngredientService ingredientService;
@@ -34,5 +32,4 @@ public class IngredientController {
         LOG.info("Received request to save ingredient: {}", request);
         return ResponseEntity.ok(ingredientService.addIngredient(request));
     }
-
 }

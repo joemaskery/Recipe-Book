@@ -4,17 +4,15 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.recipes.MariaDbIntegrationTest;
-import org.recipes.auth.security.JwtHelper;
 import org.recipes.commons.model.KeyValue;
+import org.recipes.commons.model.QuantityType;
 import org.recipes.recipe.dto.request.AddIngredientRequest;
 import org.recipes.recipe.dto.response.Ingredient;
 import org.recipes.recipe.dto.response.IngredientsResponse;
 import org.recipes.recipe.entity.IngredientEntity;
-import org.recipes.commons.model.QuantityType;
 import org.recipes.recipe.repository.IngredientRepository;
 import org.recipes.testutils.UserHelper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 
@@ -23,11 +21,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.recipes.testutils.UserHelper.USER_1;
 import static org.recipes.testutils.UserHelper.USER_2;
 
-@ActiveProfiles("test")
 class IngredientControllerIntTest extends MariaDbIntegrationTest {
 
-    @Autowired
-    IngredientRepository ingredientRepository;
+    @Autowired IngredientRepository ingredientRepository;
     @Autowired UserHelper userHelper;
 
     @Test
@@ -40,11 +36,9 @@ class IngredientControllerIntTest extends MariaDbIntegrationTest {
                 IngredientEntity.builder().name("Pepper").category("Vegetable").userId(null).allUsers(true).build()
         ));
 
-        final String token = JwtHelper.generateTokenWithBearerPrefix(USER_1.getEmail());
-
         // when
         Response response = given()
-                .header("Authorization", token)
+                .header("Authorization", userHelper.getUser1Token())
                 .get("/ingredient/get-for-user");
         final IngredientsResponse recipes = response.getBody().as(IngredientsResponse.class);
 
@@ -72,6 +66,7 @@ class IngredientControllerIntTest extends MariaDbIntegrationTest {
         final AddIngredientRequest request = new AddIngredientRequest("Apple", "Fruit", 2);
         // when
         Response response = given()
+                .header("Authorization", userHelper.getUser1Token())
                 .body(request)
                 .contentType(ContentType.JSON)
                 .post("/ingredient/add");

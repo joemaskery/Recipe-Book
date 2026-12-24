@@ -18,18 +18,42 @@ public class SecurityConfigIntTest extends MariaDbIntegrationTest {
     private static final String USER_EMAIL = "user-email@email.com";
     private static final String USER_PASSWORD = "user-password";
 
-    @Autowired
-    UserService userService;
-    @Autowired
-    AuthService authService;
+    @Autowired UserService userService;
+    @Autowired AuthService authService;
 
     @Test
-    void unauthorized_request_returns_403() {
+    void unauthorized_request_returns_401() {
         // given, when
-        Response response = given()
+        final Response response = given()
                 .get("/user/get-all");
         // then
         assertThat(response.getStatusCode()).isEqualTo(401);
+    }
+
+    @Test
+    void invalid_bearer_token_returns_401() {
+        // given, when
+        final Response response = given()
+                .header("Authorization", "Bearer malformed-token")
+                .get("/user/get-all");
+
+        // then
+        assertThat(response.getStatusCode()).isEqualTo(401);
+    }
+
+    @Test
+    void cors_preflight_allows_configured_frontend_origin() {
+        // given, when
+        final Response response = given()
+                .header("Origin", "http://localhost:3000")
+                .header("Access-Control-Request-Method", "GET")
+                .header("Access-Control-Request-Headers", "Authorization,Content-Type")
+                .options("/user/get-all");
+
+        // then
+        assertThat(response.getStatusCode()).isEqualTo(200);
+        assertThat(response.getHeader("Access-Control-Allow-Origin")).isEqualTo("http://localhost:3000");
+        assertThat(response.getHeader("Access-Control-Allow-Methods")).contains("GET");
     }
 
     @Test
@@ -61,5 +85,4 @@ public class SecurityConfigIntTest extends MariaDbIntegrationTest {
         final LoginResponse loginResponse = authService.login(email, password);
         return loginResponse.getToken();
     }
-
 }

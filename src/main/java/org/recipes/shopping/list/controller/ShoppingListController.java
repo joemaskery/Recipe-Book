@@ -9,7 +9,6 @@ import org.recipes.shopping.list.dto.response.SavedShoppingListSummary;
 import org.recipes.shopping.list.service.ShoppingListService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,7 +22,6 @@ import java.util.List;
 @RequestMapping("/shopping-list")
 @AllArgsConstructor
 @Slf4j
-@CrossOrigin
 public class ShoppingListController {
 
     private final ShoppingListService shoppingListService;

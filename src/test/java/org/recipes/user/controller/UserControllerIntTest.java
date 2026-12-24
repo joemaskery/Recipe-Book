@@ -4,7 +4,6 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.recipes.MariaDbIntegrationTest;
-import org.recipes.auth.security.JwtHelper;
 import org.recipes.testutils.RecipeHelper;
 import org.recipes.testutils.UserHelper;
 import org.recipes.user.dto.UpdateUserRequest;
@@ -14,22 +13,16 @@ import org.recipes.user.dto.UserWithStats;
 import org.recipes.user.entity.UserEntity;
 import org.recipes.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ActiveProfiles;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.recipes.testutils.UserHelper.USER_1;
-import static org.recipes.testutils.UserHelper.USER_1_TOKEN;
 
-@ActiveProfiles("test")
 public class UserControllerIntTest extends MariaDbIntegrationTest {
 
-    @Autowired
-    UserRepository userRepository;
-    @Autowired
-    UserHelper userHelper;
-    @Autowired
-    RecipeHelper recipeHelper;
+    @Autowired UserRepository userRepository;
+    @Autowired UserHelper userHelper;
+    @Autowired RecipeHelper recipeHelper;
 
     @Test
     void canGetAllUsers() {
@@ -38,6 +31,7 @@ public class UserControllerIntTest extends MariaDbIntegrationTest {
 
         // when
         Response response = given()
+                .header("Authorization", userHelper.getUser1Token())
                 .get("/user/get-all");
 
         // then
@@ -54,7 +48,7 @@ public class UserControllerIntTest extends MariaDbIntegrationTest {
 
         // when
         Response response = given()
-                .headers("Authorization", USER_1_TOKEN)
+                .headers("Authorization", userHelper.getUser1Token())
                 .when()
                 .get("/user/get-with-stats");
         final UserWithStats userResponse = response.as(UserWithStats.class);
@@ -81,7 +75,9 @@ public class UserControllerIntTest extends MariaDbIntegrationTest {
         // given
         userHelper.saveUsers();
         // when
-        Response response = given().get("/user/get/2");
+        Response response = given()
+                .header("Authorization", userHelper.getUser2Token())
+                .get("/user/get/2");
         // then
         assertThat(response.getStatusCode()).isEqualTo(200);
         assertThat(response.getBody().as(User.class))
@@ -94,6 +90,7 @@ public class UserControllerIntTest extends MariaDbIntegrationTest {
         userHelper.saveUsers();
         // when
         Response response = given()
+                .header("Authorization", userHelper.getUser2Token())
                 .delete("/user/delete/2");
 
         // then
@@ -123,6 +120,7 @@ public class UserControllerIntTest extends MariaDbIntegrationTest {
 
         // when
         Response response = given()
+                .header("Authorization", userHelper.getUser1Token())
                 .body(request)
                 .contentType(ContentType.JSON)
                 .when()

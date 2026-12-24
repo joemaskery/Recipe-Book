@@ -3,6 +3,7 @@ package org.recipes.user.dto;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 import lombok.Data;
+import lombok.ToString;
 
 @Data
 @Builder
@@ -18,6 +19,7 @@ public class AddUserRequest {
     private final String email;
 
     @NotBlank(message = "Password must not be blank")
+    @ToString.Exclude
     private final String password;
 
     @NotBlank(message = "Avatar must not be blank")

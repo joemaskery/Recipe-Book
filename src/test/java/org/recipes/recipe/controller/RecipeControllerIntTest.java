@@ -9,26 +9,24 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.recipes.MariaDbIntegrationTest;
 import org.recipes.commons.exception.ErrorResponse;
+import org.recipes.commons.model.QuantityType;
 import org.recipes.recipe.dto.request.AddRecipeRequest;
 import org.recipes.recipe.dto.request.IngredientInput;
 import org.recipes.recipe.dto.response.UserRecipe;
 import org.recipes.recipe.entity.RecipeEntity;
 import org.recipes.recipe.entity.RecipeIngredientEntity;
-import org.recipes.commons.model.QuantityType;
 import org.recipes.recipe.repository.RecipeIngredientRepository;
 import org.recipes.recipe.repository.RecipeRepository;
 import org.recipes.testutils.IngredientHelper;
 import org.recipes.testutils.RecipeHelper;
 import org.recipes.testutils.UserHelper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 import java.util.stream.Stream;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.recipes.testutils.UserHelper.USER_1_TOKEN;
 import static org.recipes.testutils.builder.AddRecipeRequestTestBuilder.addRecipeRequest;
 import static org.recipes.testutils.builder.RecipeIngredientTestBuilder.cheese;
 import static org.recipes.testutils.builder.RecipeIngredientTestBuilder.garlicBread;
@@ -36,7 +34,6 @@ import static org.recipes.testutils.builder.RecipeIngredientTestBuilder.pasta;
 import static org.recipes.testutils.builder.RecipeIngredientTestBuilder.tomato;
 import static org.recipes.testutils.builder.RecipeTestBuilder.tomatoPastaRecipe;
 
-@ActiveProfiles("test")
 class RecipeControllerIntTest extends MariaDbIntegrationTest {
 
     private static final Integer USER_ID_1 = 1;
@@ -54,7 +51,9 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
         recipeHelper.saveRecipes();
 
         // when
-        Response response = given().get("/recipe/get-for-user/1");
+        Response response = given()
+                .header("Authorization", userHelper.getUser1Token())
+                .get("/recipe/get-for-user/1");
         final UserRecipe[] recipes = response.getBody().as(UserRecipe[].class);
 
         // then
@@ -82,7 +81,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
 
         // when
         Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .get("/recipe/get-for-user");
         final UserRecipe[] recipes = response.getBody().as(UserRecipe[].class);
 
@@ -111,6 +110,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
 
         // when
         Response response = given()
+                .header("Authorization", userHelper.getUser1Token())
                 .get("/recipe/1");
         final UserRecipe recipe = response.getBody().as(UserRecipe.class);
 
@@ -141,7 +141,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
 
         // when
         final Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .body(request)
                 .contentType(ContentType.JSON)
                 .post("/recipe/add");
@@ -191,7 +191,7 @@ class RecipeControllerIntTest extends MariaDbIntegrationTest {
 
         // when
         final Response response = given()
-                .header("Authorization", USER_1_TOKEN)
+                .header("Authorization", userHelper.getUser1Token())
                 .body(request)
                 .contentType(ContentType.JSON)
                 .post("/recipe/add");
