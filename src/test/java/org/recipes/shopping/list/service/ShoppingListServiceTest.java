@@ -53,7 +53,7 @@ class ShoppingListServiceTest {
                 currentUserService
         );
 
-        lenient().when(currentUserService.getUserEmail()).thenReturn(USER_1.getEmail());
+        lenient().when(currentUserService.getUserId()).thenReturn(USER_1.getUserId());
     }
 
     @Test
@@ -129,13 +129,12 @@ class ShoppingListServiceTest {
                                                                   final LocalDateTime modifiedDate,
                                                                   final LocalDate expectedDate) {
         // given
-        final String email = USER_1.getEmail();
         final ShoppingList shoppingList = Mockito.mock(ShoppingList.class);
 
         lenient().when(shoppingList.getCreatedDate()).thenReturn(createdDate);
         lenient().when(shoppingList.getModifiedDate()).thenReturn(modifiedDate);
 
-        when(shoppingListRepository.findByUser(email)).thenReturn(List.of(shoppingList));
+        when(shoppingListRepository.findByUserId(USER_1.getUserId())).thenReturn(List.of(shoppingList));
 
         // when, then
         assertThat(shoppingListService.getForLoggedInUser())

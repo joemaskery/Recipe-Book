@@ -5,7 +5,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.recipes.auth.security.JwtHelper;
 import org.recipes.auth.service.CurrentUserService;
 import org.recipes.commons.exception.NotFoundException;
 import org.recipes.commons.exception.UserValidationException;
@@ -24,6 +23,7 @@ class UserServiceTest {
     private static final String INVALID_EMAIL_MESSAGE = "Invalid email address";
     private static final String EMAIL_ALREADY_IN_USE_MESSAGE = "Email address already in use";
     private static final String EMAIL_ADDRESS = "test-email@email.com";
+    private static final Integer USER_ID = 1;
 
     @Mock UserRepository userRepository;
     @Mock CurrentUserService currentUserService;
@@ -32,8 +32,8 @@ class UserServiceTest {
     @Test
     void getLoggedInUserStats_throws_exception_for_unknown_user() {
         // given
-        when(currentUserService.getUserEmail()).thenReturn(EMAIL_ADDRESS);
-        when(userRepository.findUserWithStatsByEmail(EMAIL_ADDRESS)).thenReturn(Optional.empty());
+        when(currentUserService.getUserId()).thenReturn(USER_ID);
+        when(userRepository.findUserWithStats(USER_ID)).thenReturn(Optional.empty());
         // then
         assertThatThrownBy(() -> userService.getLoggedInUserStats())
                 .isInstanceOf(NotFoundException.class)

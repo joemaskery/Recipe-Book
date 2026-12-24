@@ -34,10 +34,10 @@ public class UserService {
     private final CurrentUserService currentUserService;
 
     public UserWithStats getLoggedInUserStats() {
-        final String userEmail = currentUserService.getUserEmail();
-        LOG.trace("Extracted user email: {}", userEmail);
+        final Integer userId = currentUserService.getUserId();
+        LOG.trace("Extracted user ID: {}", userId);
 
-        final UserDetailsAndStats userDetails = userRepository.findUserWithStatsByEmail(userEmail)
+        final UserDetailsAndStats userDetails = userRepository.findUserWithStats(userId)
                 .orElseThrow(() -> new NotFoundException("User not found"));
 
         return toUserWithStats(userDetails);

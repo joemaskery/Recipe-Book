@@ -69,7 +69,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
         // then - list is saved
         final ShoppingList savedShoppingList = shoppingListRepository.findById(listSummary.getId()).get();
 
-        assertThat(savedShoppingList.getUser()).isEqualTo(USER_1.getEmail());
+        assertThat(savedShoppingList.getUserId()).isEqualTo(USER_1.getUserId());
         assertThat(savedShoppingList.getName()).startsWith("Shopping List ");
         assertThat(savedShoppingList.getCreatedDate()).isNotNull();
 
@@ -97,7 +97,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
         // given
         final ShoppingList shoppingList = shoppingListRepository.save(ShoppingList.builder()
                 .name("Shopping list")
-                .user(USER_1.getEmail())
+                .userId(USER_1.getUserId())
                 .items(List.of(
                         new ShoppingListItem("Cheese", 50.0, QuantityType.GRAM, "Dairy"),
                         new ShoppingListItem("Tomato", 15.0, QuantityType.ITEMS, "Fruit")))
@@ -125,7 +125,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
         // given
         final ShoppingList shoppingList = shoppingListRepository.save(ShoppingList.builder()
                 .name("Shopping list")
-                .user(USER_1.getEmail())
+                .userId(USER_1.getUserId())
                 .items(List.of(
                         new ShoppingListItem("Cheese", 50.0, QuantityType.GRAM, "Dairy"),
                         new ShoppingListItem("Tomato", 15.0, QuantityType.ITEMS, "Fruit")))
@@ -157,7 +157,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
         // given
         final ShoppingList originalList = shoppingListRepository.save(ShoppingList.builder()
                 .name("Shopping list")
-                .user(USER_1.getEmail())
+                .userId(USER_1.getUserId())
                 .items(List.of(
                         new ShoppingListItem("Cheese", 50.0, QuantityType.GRAM, "Dairy"),
                         new ShoppingListItem("Tomato", 15.0, QuantityType.ITEMS, "Fruit")))
@@ -183,7 +183,7 @@ class ShoppingListControllerIntTest extends MongoDbIntegrationTest {
         // then - updated list is saved
         final ShoppingList updatedList = shoppingListRepository.findById(originalList.getId()).get();
 
-        assertThat(updatedList.getUser()).isEqualTo(USER_1.getEmail());
+        assertThat(updatedList.getUserId()).isEqualTo(USER_1.getUserId());
         assertThat(updatedList.getName()).isEqualTo("New shopping list name");
         assertThat(updatedList.getModifiedDate()).isNotNull();
 
