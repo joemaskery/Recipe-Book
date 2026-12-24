@@ -55,7 +55,7 @@ class UserRepositoryTest {
         recipeIngredientRepository.save(cheeseEntity(pizzaRecipe.getRecipeId(), cheeseRef.getIngredientId(), 300.0));
 
         // when
-        final Optional<UserDetailsAndStats> result = userRepository.findUserWithStatsByEmail(user.getEmail());
+        final Optional<UserDetailsAndStats> result = userRepository.findUserWithStats(user.getUserId());
 
         // then
         assertThat(result).get()

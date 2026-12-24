@@ -17,7 +17,7 @@ public class ShoppingList extends MongoAuditable {
 
     @Id
     private String id;
-    private String user;
+    private Integer userId;
     private String name;
     private List<ShoppingListItem> items;
 }

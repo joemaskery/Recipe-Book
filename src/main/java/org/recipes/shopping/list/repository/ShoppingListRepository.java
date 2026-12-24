@@ -9,5 +9,5 @@ import java.util.List;
 @Repository
 public interface ShoppingListRepository extends MongoRepository<ShoppingList, String> {
 
-    List<ShoppingList> findByUser(String userEmail);
+    List<ShoppingList> findByUserId(Integer userId);
 }

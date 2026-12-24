@@ -65,12 +65,11 @@ public class ShoppingListService {
     }
 
     public List<SavedShoppingListSummary> getForLoggedInUser() {
-        final String userEmail = currentUserService.getUserEmail();
-        LOG.trace("Logged in user email: {}", userEmail);
+        final Integer userId = currentUserService.getUserId();
 
-        LOG.info("Fetching shopping lists for user {}", userEmail);
-        final List<ShoppingList> shoppingLists = shoppingListRepository.findByUser(userEmail);
-        LOG.debug("Found {} shopping lists for User {}", shoppingLists.size(), userEmail);
+        LOG.info("Fetching shopping lists for user {}", userId);
+        final List<ShoppingList> shoppingLists = shoppingListRepository.findByUserId(userId);
+        LOG.debug("Found {} shopping lists for user {}", shoppingLists.size(), userId);
 
         return shoppingLists.stream()
                 .map(this::mapToSavedShoppingListSummary)
@@ -136,7 +135,7 @@ public class ShoppingListService {
     private ShoppingList mapToShoppingList(final ShoppingListSummary summary) {
         return ShoppingList.builder()
                 .name(summary.getName())
-                .user(currentUserService.getUserEmail())
+                .userId(currentUserService.getUserId())
                 .items(mapShoppingListSummaryItems(summary.getItems()))
                 .build();
     }
