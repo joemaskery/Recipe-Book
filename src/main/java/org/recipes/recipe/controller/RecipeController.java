@@ -7,7 +7,6 @@ import org.recipes.recipe.dto.request.AddRecipeRequest;
 import org.recipes.recipe.dto.response.UserRecipe;
 import org.recipes.recipe.service.RecipeService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,7 +20,6 @@ import java.util.List;
 @RequestMapping("/recipe")
 @AllArgsConstructor
 @Slf4j
-@CrossOrigin
 public class RecipeController {
 
     private final RecipeService recipeService;
@@ -49,5 +47,4 @@ public class RecipeController {
         LOG.info("[RecipeController] Received request to add recipe {} for logged in user", request.getName());
         return ResponseEntity.ok(this.recipeService.addRecipeForLoggedInUser(request));
     }
-
 }

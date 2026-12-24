@@ -42,6 +42,21 @@ public class SecurityConfigIntTest extends MariaDbIntegrationTest {
     }
 
     @Test
+    void cors_preflight_allows_configured_frontend_origin() {
+        // given, when
+        final Response response = given()
+                .header("Origin", "http://localhost:3000")
+                .header("Access-Control-Request-Method", "GET")
+                .header("Access-Control-Request-Headers", "Authorization,Content-Type")
+                .options("/user/get-all");
+
+        // then
+        assertThat(response.getStatusCode()).isEqualTo(200);
+        assertThat(response.getHeader("Access-Control-Allow-Origin")).isEqualTo("http://localhost:3000");
+        assertThat(response.getHeader("Access-Control-Allow-Methods")).contains("GET");
+    }
+
+    @Test
     void authorized_request_returns_200() {
         // given
         final String token = givenAuthenticatedUserExists(USER_EMAIL, USER_PASSWORD);
@@ -70,5 +85,4 @@ public class SecurityConfigIntTest extends MariaDbIntegrationTest {
         final LoginResponse loginResponse = authService.login(email, password);
         return loginResponse.getToken();
     }
-
 }
